@@ -28,7 +28,6 @@
 ├── assets/            # 样式与前端脚本
 ├── data/              # 数据层（window.* 全局变量，file:// 亦可直接打开）
 ├── 数据/               # 湖南选调公告原文与附件
-├── 数模比赛/            # 2026 MathorCup 大数据挑战赛 参赛代码与结果
 ├── docs/screenshots/  # README 配图
 ├── 工具/               # Python 抓取与数据生成脚本
 ├── .github/workflows/ # 每日自动更新
@@ -59,9 +58,10 @@ python server.py
 # 浏览器打开 http://127.0.0.1:8787/
 ```
 
-## 子项目：数模比赛
 
-[`数模比赛/2026-MathorCup/`](数模比赛/2026-MathorCup/) 收录 2026 年 MathorCup 大数据挑战赛赛道 A 的参赛代码与结果摘录（初赛 / 复赛），涵盖特征工程、交叉验证、任务迁移与基线对比。
+## 相关项目
+
+- [mathorcup-2026](https://github.com/xinyuzhang610/mathorcup-2026)：2026 MathorCup 大数据挑战赛赛道 A 参赛代码与结果（独立项目）
 
 ## 说明
 
