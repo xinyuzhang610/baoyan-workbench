@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>院校详情 · 保研工作台</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="保研工作台">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <div id="head"></div>
+
+  <div class="grid grid-2 mt-16" style="align-items:start">
+    <div class="card">
+      <h3>填报系统 · 直接跳转</h3>
+      <p class="hint">报名、填志愿、确认录取都在这些系统里完成。</p>
+      <div id="sysBox" class="mt-16"></div>
+    </div>
+
+    <div class="card">
+      <h3>官方入口</h3>
+      <p class="hint">所有链接指向学校官方站点；「待复核」表示本机抓取受限，需浏览器打开确认。</p>
+      <div id="links" class="mt-16"></div>
+      <div id="linkNote"></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>历年官方通知与文件</h2>
+      <span class="sub" id="docsSub">按年份归档；带「本机已存」的文件可以直接打开</span>
+      <span class="more small muted" id="docsCount"></span>
+    </div>
+    <div id="docsBox"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>院系通知（夏令营 / 推免 / 复试 / 拟录取）</h2>
+      <span class="sub">学院自己发的通知，按年份 → 阶段排列</span>
+      <a class="more small" href="camps.html">看全部院校 →</a>
+    </div>
+    <div class="chip-group" id="deptStageTabs"></div>
+    <div id="deptCamps" class="mt-16"></div>
+  </section>
+
+  <section class="section">
+  <section class="section">
+    <div class="section-head">
+      <h2>本校材料准备与提交</h2>
+      <span class="sub">一行一种材料：要交什么 → 官方模板 → 我的文件 → 状态</span>
+      <span class="more small muted" id="matProgress"></span>
+    </div>
+
+    <div class="card">
+      <div class="flex wrap-gap" style="gap:10px;align-items:center">
+        <span class="small muted">要求依据：</span>
+        <span id="reqChips"></span>
+        <span id="tplStatus" class="small"></span>
+        <span class="right btn-row">
+          <button class="btn btn-sm" id="btnOpen">打开提交文件夹</button>
+          <button class="btn btn-sm" id="btnCopy">复制路径</button>
+          <button class="btn btn-sm" id="btnRefresh">刷新</button>
+        </span>
+      </div>
+      <div class="path mono mt-8" id="wsPath">—</div>
+      <div class="dropzone mt-8" id="drop">把材料拖到这里上传到 <b>02_提交材料</b><br><span class="small" id="dropHint"></span></div>
+
+      <div class="table-wrap mt-16" style="border:none"><table id="matTable"></table></div>
+      <p class="hint mt-8">「校方模板」：📄 表示已下载到本机可直接填；「官网下载」表示该校附件需要验证码/登录，点过去自己下。「上传」会把文件加材料类型前缀存进该校文件夹，下次自动归位。</p>
+
+      <details class="mt-16">
+        <summary class="small muted" style="cursor:pointer">查看官方要求原文摘录（来自该校通知正文）</summary>
+        <div id="reqBox" class="mt-8"></div>
+      </details>
+
+      <div class="flex wrap-gap mt-16" style="gap:10px;align-items:center">
+        <span class="small muted">复试材料文件夹（03_面试与复试）：</span>
+        <button class="btn btn-sm" id="btnOpenInterview">打开</button>
+        <ul class="file-list" id="filesInterview" style="margin:0"><li class="muted small">（暂无）</li></ul>
+      </div>
+    </div>
+  </section>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>我的备注</h2><span class="sub">联系人、导师方向、复试经验，随手记</span></div>
+    <div class="card">
+      <textarea id="notes" placeholder="例：王老师（教育技术方向）邮箱 xxx；夏令营 6/20 截止；2026 年只招 2 人……"
+        style="width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:14px"></textarea>
+      <div class="btn-row mt-8"><button class="btn btn-sm btn-primary" id="btnSaveNote">保存备注</button><span class="small muted" id="noteStatus"></span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>同地域院校</h2><span class="sub">方便同城/同省跑复试</span></div>
+    <div class="grid grid-4" id="nearby"></div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/config.js"></script>
+<script src="data/stages.js"></script>
+<script src="data/xuandiao.js"></script>
+<script src="data/schools.js"></script>
+<script src="data/school-links.js"></script>
+<script src="data/school-docs.js"></script>
+<script src="data/link-status.js"></script>
+<script src="data/department-camps.js"></script>
+<script src="data/department-notices.js"></script>
+<script src="data/materials-spec.js"></script>
+<script src="data/school-materials.js"></script>
+<script src="data/template-status.js"></script>
+<script src="data/school-requirements.js"></script>
+<script src="data/local-files.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page-school.js"></script>
+</body>
+</html>

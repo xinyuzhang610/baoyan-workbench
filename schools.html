@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>院校库 · 保研工作台</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="保研工作台">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <div class="section-head" style="margin-top:0">
+    <h2>院校库</h2>
+    <span class="sub">收录 147 所「双一流」，其中 45 所可报湖南定向选调 A 类（省直，硕士起）</span>
+  </div>
+
+  <div class="notice blue">
+    <b>怎么用：</b>默认按<b>你的意向顺序</b>排（北京 985 → 湖南 985 → 华东师大/华中师大 → 其他 A 类 → B 类），
+    再按地域/层次收窄；点星标加入「我的目标院校」。
+    每所学校都有本机文件夹 <span class="mono">06_保研网站\院校\&lt;学校名&gt;\</span>，详情页里可以直接上传材料。
+  </div>
+
+  <div class="filters">
+    <input type="search" id="q" placeholder="搜索学校名 / 城市，如：湖南、师范、北京">
+    <select id="tier">
+      <option value="">全部层次</option>
+      <option value="985">985（39 所）</option>
+      <option value="211">211</option>
+      <option value="双一流">双一流（非 211）</option>
+    </select>
+    <select id="xd">
+      <option value="">全部选调资格</option>
+      <option value="A">A 类 45 所（硕士起 · 省直）</option>
+      <option value="B">B 类 147 所（本科起 · 市州直）</option>
+    </select>
+    <select id="region">
+      <option value="">全部地域</option>
+    </select>
+    <select id="province">
+      <option value="">全部省份</option>
+    </select>
+    <select id="sort">
+      <option value="priority">我的意向顺序（推荐）</option>
+      <option value="default">A 类优先 → 层次 → 地域</option>
+      <option value="tier">按层次</option>
+      <option value="region">按地域</option>
+      <option value="name">按校名拼音</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="onlyMine"> 只看我的目标院校</label>
+    <span class="right small muted" id="count"></span>
+  </div>
+
+  <div class="grid grid-3" id="grid"></div>
+  <div class="empty hidden" id="empty">没有符合条件的学校，换个筛选条件试试。</div>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/config.js"></script>
+<script src="data/schools.js"></script>
+<script src="data/school-links.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page-schools.js"></script>
+</body>
+</html>

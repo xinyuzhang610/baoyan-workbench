@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>专业方向 · 保研工作台</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="保研工作台">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <div class="section-head" style="margin-top:0">
+    <h2>专业方向：教育技术学 vs 计算机</h2>
+    <span class="sub">先确认「毕业证上的专业名」能在湖南选调的专业目录里对上，再谈学校</span>
+  </div>
+
+  <div class="notice red">
+    <b>最重要的一件事：</b>湖南选调不是按学科门类认专业，而是按《专业指导目录》的 <b>11 个大类</b>归类。
+    <b>教育技术学</b>落在「教育学大类 › 教育学类」，<b>计算机科学与技术 / 软件工程 / 网络空间安全</b>落在「工学大类 › 电子信息和计算机类」。
+    而专硕 <b>「现代教育技术 045114」这个名称，目录里没有单列</b>，只能按相近专业由省委组织部认定——存在不确定性。
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2>一、代码区别（查招生目录时别只搜一个）</h2></div>
+    <div class="grid grid-2" id="codeGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>二、你的专业在选调目录里算哪一类</h2><span class="sub">这张表决定你能报哪些岗位</span></div>
+    <div class="table-wrap"><table id="mapTable"></table></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>三、45 所 A 类高校：教育技术学招生情况</h2>
+      <span class="sub">确证招生的只有约 10 所；「未确认」= 没查到证据，不等于没有</span>
+    </div>
+    <div class="filters">
+      <select id="fStatus"><option value="">全部</option><option value="有">只看确证「有」</option><option value="未确认">只看未确认</option><option value="无">只看明确「无」</option></select>
+      <input type="search" id="fQ" placeholder="搜索学校">
+      <span class="right small muted" id="a45Count"></span>
+    </div>
+    <div class="table-wrap"><table id="a45Table"></table></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>四、教育技术学真正的强校池（12 所）</h2>
+      <span class="sub">全部在 147 所 B 类名单内，学硕+专硕双有</span>
+    </div>
+    <div class="notice blue">这些学校大多<b>不在 45 所 A 类名单</b>里 → 读它们的硕士只能走湖南选调 <b>B 类（市州直）</b>，不能报 A 类省直。但 B 类同样是正式选调生，且本科起就能报。</div>
+    <div class="grid grid-3" id="strongGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>五、计算机方向：第四轮学科评估分档</h2><span class="sub">想走「电子信息和计算机类」岗位，优先看这些</span></div>
+    <div class="grid grid-2" id="csGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>六、结论与建议</h2></div>
+    <div class="card">
+      <ul class="checklist" id="conclusion"></ul>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/config.js"></script>
+<script src="data/edutech.js"></script>
+<script src="data/schools.js"></script>
+<script src="data/school-links.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page-zhuanye.js"></script>
+</body>
+</html>

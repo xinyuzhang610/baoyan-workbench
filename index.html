@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保研工作台 · 总览</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="保研工作台">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-layout="home">
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>保研工作台</h1>
+    <p>把「院校信息 · 官方文件 · 阶段材料 · 本地提交窗口 · 湖南选调资格」放在同一个页面里。所有链接指向官方原文，所有材料清单可勾选，每个学校在本机都有对应文件夹。</p>
+    <div class="hero-meta" id="heroMeta"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>接下来的关键节点</h2>
+      <span class="sub" id="cycleLabel"></span>
+      <a class="more" href="materials.html">全部材料清单 →</a>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>保研时间轴</h3>
+        <ul class="timeline" id="timeline"></ul>
+      </div>
+      <div class="card">
+        <h3>湖南定向选调：两年政策对比</h3>
+        <p class="hint">每年都在变，这里放最近两次公告的关键差异。</p>
+        <div class="table-wrap mt-16" style="border:none">
+          <table id="xdCompare"></table>
+        </div>
+        <div class="btn-row mt-16">
+          <a class="btn btn-primary btn-sm" href="xuandiao.html">进入选调专页</a>
+          <a class="btn btn-sm" href="downloads.html">下载官方附件</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>重点关注院校</h2>
+      <span class="sub">按 2027 湖南定向选调 A 类（45 所，硕士起）优先</span>
+      <a class="more" href="schools.html">全部 147 所 →</a>
+    </div>
+    <div class="grid grid-4" id="focusGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>三条主线</h2>
+      <span class="sub">现在最该做的三件事</span>
+    </div>
+    <div class="grid grid-3">
+      <a class="card hover" href="xuandiao.html" style="color:inherit">
+        <h3>① 先定专业口径</h3>
+        <p>湖南选调把专业归成 11 大类：<b>教育技术学属于「教育学大类」</b>，<b>计算机科学与技术/软件工程/网络空间安全属于「工学大类 · 电子信息和计算机类」</b>。选错专业口径，读完研可能报不了岗。</p>
+        <p class="hint mt-8">→ 用专业匹配器查能报哪些岗</p>
+      </a>
+      <a class="card hover" href="schools.html" style="color:inherit">
+        <h3>② 再定院校名单</h3>
+        <p>只有 <b>45 所</b>能报 A 类省直（硕士起），<b>147 所</b>可报 B 类市州直（本科起）。院校库里可按 985/211、地域、专业方向筛。</p>
+        <p class="hint mt-8">→ 建一个「我的目标院校」清单</p>
+      </a>
+      <a class="card hover" href="materials.html" style="color:inherit">
+        <h3>③ 材料一次备齐</h3>
+        <p>成绩单、排名证明、六级、推荐信、思政审查表……通用材料 + 各阶段差异清单都在这里，每个学校有独立的本地提交文件夹。</p>
+        <p class="hint mt-8">→ 开始逐项打勾</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>快捷入口</h2>
+      <span class="sub">常用系统与页面</span>
+    </div>
+    <div class="grid grid-4" id="quickGrid"></div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/config.js"></script>
+<script src="data/stages.js"></script>
+<script src="data/xuandiao.js"></script>
+<script src="data/schools.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page-home.js"></script>
+</body>
+</html>

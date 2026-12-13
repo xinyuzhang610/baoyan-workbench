@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用说明 · 保研工作台</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="保研工作台">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <div class="section-head" style="margin-top:0"><h2>使用说明</h2></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>怎么打开</h3>
+      <p><b>推荐：</b>双击 <span class="mono">启动网站.bat</span>，浏览器会自动打开 <span class="mono">http://127.0.0.1:8787/</span>。
+      这个模式支持「打开文件夹」和「拖拽上传材料」。</p>
+      <p class="mt-8"><b>应急：</b>直接双击 <span class="mono">index.html</span> 也能看，但上传和开文件夹按钮不可用（浏览器安全限制）。</p>
+      <p class="mt-8 muted small">关闭那个黑色命令行窗口 = 关闭网站。</p>
+    </div>
+    <div class="card">
+      <h3>目录结构</h3>
+      <pre class="mono small" style="white-space:pre-wrap;margin:0">06_保研网站/
+├── index.html 等 7 个页面
+├── assets/          样式与脚本
+├── data/            数据（改这里就能更新内容）
+├── 数据/选调生/      2026、2027 选调公告与附件
+├── 院校/            148 所学校的工作区
+│   └── &lt;学校名&gt;/
+│       ├── 01_官方文件/
+│       ├── 02_提交材料/
+│       └── 03_面试与复试/
+├── 工具/            数据生成脚本
+└── server.py        本地服务</pre>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2>院校详情页怎么用</h2></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>① 填报系统（单独一块）</h3>
+        <p>每所学校的第一张卡片就是「填报系统」：本校接收推免生预报名系统、教育部推免服务系统、学信网学籍验证、湖南人事考试网选调报名。有学校自有系统的直接给链接，没有的会提示去通知栏目找当年地址。</p>
+      </div>
+      <div class="card">
+        <h3>② 历年官方通知与文件（年份 → 阶段 → 日期）</h3>
+        <p>每条通知都打了<b>阶段标签</b>，按时间线固定顺序排：<b>夏令营 → 推免办法 → 预报名 → 复试 → 拟录取公示</b>。
+        只重点展示<b>最近 3 年</b>：最新年份默认展开，其余年份折叠，更早的收进「更早年份」。通知页里抓到的附件（申请表、专业目录、承诺书、思政表等）已下载到本机，带 📎 的 chip 可直接打开。</p>
+      </div>
+      <div class="card">
+        <h3>③ 本地工作区三件套（按年份分组）</h3>
+        <p><span class="mono">01_官方文件</span> 按年份分组列出本机已存文件，最新年份在前；<span class="mono">02_提交材料</span> 是你为该学校准备的材料，支持拖拽上传；<span class="mono">03_面试与复试</span> 放自我介绍稿与面试记录。</p>
+      </div>
+      <div class="card">
+        <h3>④ 材料清单与备注</h3>
+        <p>按夏令营 / 预推免 / 复试 / 系统填报 / 选调五个阶段逐项勾选，进度存在本机浏览器；备注框记导师、截止日期、复试经验。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>意向院校顺序</h2><span class="sub">改 data/config.js 的 schoolPriority 即可调整</span></div>
+    <div class="card">
+      <ol style="margin:0;padding-left:20px">
+        <li><b>北京 985</b>：清华、北大、人大、北航、北理、中国农大、北师大、中央民大</li>
+        <li><b>湖南 985</b>：国防科大、中南、湖大</li>
+        <li><b>指定院校</b>：华东师大、华中师大（注意华中师大不在选调 A 类 45 所内，只能走 B 类市州直）</li>
+        <li>其他 A 类 45 所 → 其他 B 类 147 所</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>数据来源与可信度</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>数据</th><th>来源</th><th>可信度</th></tr></thead>
+      <tbody>
+        <tr><td>湖南选调 45 所 / 147 所名单</td><td>湖南省 2027 定向选调公告附件 1、附件 2（红星网，2026-09-19）</td><td>官方原文，已存档本机</td></tr>
+        <tr><td>选调专业目录（11 大类）</td><td>《湖南省2027年选调生选拔专业指导目录》xlsx</td><td>官方原文，已解析成数据</td></tr>
+        <tr><td>A/B/常规岗位专业要求</td><td>2027 年三张岗位计划表</td><td>官方原文</td></tr>
+        <tr><td>45 校研招官网链接</td><td>逐站抓取确认（2026-11-03）</td><td>43 所已确认；兰州大学、中国政法为「待复核」</td></tr>
+        <tr><td>各校历年推免/夏令营通知（113 条，29 所）</td><td>从各校研究生院通知栏目自动抓取标题与链接</td><td>链接指向官网原文；「年份」由标题推断，个别可能偏差</td></tr>
+        <tr><td>通知附件（docx/pdf/xlsx/zip）</td><td>抓取时下载并校验文件头</td><td>真实文件，可直接打开；GUID 命名的文件是按原链接名保存</td></tr>
+        <tr><td>教育技术学招生情况</td><td>各校招生目录 / 研招网二手整理</td><td>「未确认」居多，不等于没有，报名前必须自查</td></tr>
+        <tr><td>湖师大复试材料</td><td>湖师大 2027 推免章程</td><td>官方原文</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>每年怎么更新</h2></div>
+    <div class="card">
+      <ol style="margin:0;padding-left:20px">
+        <li>新一年选调公告发布后，把附件下到 <span class="mono">数据\选调生\&lt;年份&gt;\</span>，命名保持 <span class="mono">1-1_…</span> 规律。</li>
+        <li>改 <span class="mono">工具\build_data.py</span> 里的 <span class="mono">years</span> 段（人数、时间线、名单、附件路径），运行一次即可重新生成 <span class="mono">data\xuandiao.js</span>。</li>
+        <li>学校新增/移除时，同步改 <span class="mono">A45</span>、<span class="mono">B147</span> 两个列表，再跑 <span class="mono">create_workspaces.py</span> 补建文件夹。</li>
+        <li>新的院校官方文件丢进该学校的 <span class="mono">01_官方文件</span>，然后在 <span class="mono">工具\create_workspaces.py</span> 的 GROUPS 里加一组重新生成下载页。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>几个重要判断（写死在页面里的结论）</h2></div>
+    <div class="notice red">
+      ① <b>教育技术学 ≠ 计算机类</b>：在湖南选调专业目录里，教育技术学属于「教育学大类」，报不了「电子信息和计算机类」岗位。<br>
+      ② <b>现代教育技术 045114 有风险</b>：这个名称未在目录中单列，可能只能按相近专业认定。<br>
+      ③ <b>45 所 A 类</b>才是省直通道，且要硕士；<b>147 所 B 类</b>本科起、市州直。
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

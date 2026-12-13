@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>时间线与提醒 · 保研工作台</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="保研工作台">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <div class="section-head" style="margin-top:0">
+    <h2>时间线与提醒</h2>
+    <span class="sub">把保研关键节点导进手机日历，并让它自动提醒你</span>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>① 导出到手机日历</h3>
+      <p class="small">点下面下载 <span class="mono">保研日历.ics</span>，17 个关键节点，每个自带「提前 7 天 / 1 天」两次提醒。</p>
+      <div class="btn-row mt-16">
+        <a class="btn btn-primary btn-sm" href="发送到手机/保研日历.ics" download>下载 保研日历.ics</a>
+        <a class="btn btn-sm" href="#phone">手机怎么导入</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>② 检查官网更新</h3>
+      <p class="small">双击 <span class="mono">检查更新.bat</span> 或运行 <span class="mono">python 工具/check_updates.py</span>，会重扫各校栏目并把新通知写进本站。</p>
+      <p class="small muted mt-8" id="updMeta">—</p>
+      <div class="btn-row mt-8"><a class="btn btn-sm" href="#updates">看本次结果</a></div>
+    </div>
+    <div class="card">
+      <h3>③ 推到手机（可选）</h3>
+      <p class="small">不想只靠日历？配一个免费通道，脚本每天把「3 天内的事项」推到微信/iOS。</p>
+      <div class="btn-row mt-8"><a class="btn btn-sm" href="#push">配置方法</a></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2>关键时间线</h2><span class="sub" id="evMeta"></span></div>
+    <div class="card"><ul class="timeline" id="evTimeline"></ul></div>
+  </section>
+
+  <section class="section" id="phone">
+    <div class="section-head"><h2>手机导入日历（三步）</h2></div>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>iPhone / iPad</h3>
+        <ol class="small" style="padding-left:18px">
+          <li>把 <span class="mono">保研日历.ics</span> 通过微信/邮件发到手机</li>
+          <li>点开文件 → 「添加到日历」</li>
+          <li>去「日历」App 勾选「保研日历」即可看到提醒</li>
+        </ol>
+        <p class="hint mt-8">也可以在 Mac 的日历 App 里「文件 → 导入」，iCloud 自动同步到手机。</p>
+      </div>
+      <div class="card">
+        <h3>Android</h3>
+        <ol class="small" style="padding-left:18px">
+          <li>把 .ics 发到手机并保存</li>
+          <li>用「日历」App 或「Google 日历 → 设置 → 导入」</li>
+          <li>部分机型需用「文件管理」点开 .ics 再选日历</li>
+        </ol>
+        <p class="hint mt-8">国产系统（华为/小米/OPPO）自带日历一般支持导入 .ics。</p>
+      </div>
+      <div class="card">
+        <h3>电脑（Outlook / 雷鸟）</h3>
+        <ol class="small" style="padding-left:18px">
+          <li>Outlook：文件 → 打开并导出 → 导入/导出 → 导入 iCalendar(.ics)</li>
+          <li>同步到手机端 Outlook App 即可</li>
+        </ol>
+        <p class="hint mt-8">日期变了？改 <span class="mono">data/events.js</span>，双击 <span class="mono">导出日历.bat</span> 重新生成。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="updates">
+    <div class="section-head">
+      <h2>官网更新监测</h2>
+      <span class="sub">重扫 44 所学校的研究生院栏目 + 学院栏目，找出新出现的推免/夏令营/复试通知</span>
+      <span class="more small muted" id="updCount"></span>
+    </div>
+    <div id="updBox"></div>
+    <div class="notice blue mt-16">
+      <b>想每天自动跑：</b>Win+R 输入 <span class="mono">taskschd.msc</span> → 创建基本任务 → 每天 9:00 →
+      启动程序填 <span class="mono">检查更新.bat</span> 的完整路径。跑完刷新本页即可看到新条目。
+    </div>
+  </section>
+
+  <section class="section" id="push">
+    <div class="section-head"><h2>手机推送（可选，免费）</h2><span class="sub">日历提醒之外的补充，适合「今天有新通知」这种即时提醒</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>通道</th><th>适合</th><th>要准备什么</th><th>免费额度</th></tr></thead>
+        <tbody>
+          <tr><td>Bark</td><td>iPhone</td><td>App Store 装 Bark，复制自己的 key</td><td>免费</td></tr>
+          <tr><td>Server酱</td><td>微信</td><td>sct.ftqq.com 登录拿 SendKey</td><td>免费额度够用</td></tr>
+          <tr><td>pushplus</td><td>微信</td><td>pushplus.plus 拿 token</td><td>免费</td></tr>
+          <tr><td>企业微信群机器人</td><td>微信（企业微信里看）</td><td>群设置里复制 webhook</td><td>免费</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card mt-16">
+      <h3>Server酱（推到微信）· 三步</h3>
+      <ol class="small" style="padding-left:18px">
+        <li>手机或电脑打开 <a href="https://sct.ftqq.com" target="_blank" rel="noopener">sct.ftqq.com</a> → 微信扫码登录 → 页面会自动分配一个 <b>SendKey</b>（形如 <span class="mono">SCT••••••</span>），点复制</li>
+        <li>用记事本打开 <span class="mono">工具/push_config.json</span>，把 SendKey 粘贴到 <span class="mono">"serverchan_key"</span> 引号里并保存</li>
+        <li>双击 <span class="mono">提醒推送.bat</span>，微信会立刻收到一条测试推送（内容是未来 3 天内的事项）</li>
+      </ol>
+      <p class="hint mt-8">免费额度每天 5 条，够用。想每天自动：任务计划程序每天 8:00 跑 <span class="mono">提醒推送.bat</span>。<br>
+      pushplus（微信）同理：pushplus.plus 扫码拿 token，改 <span class="mono">"channel": "pushplus"</span> 并填 <span class="mono">pushplus_token</span>。</p>
+      <p class="hint mt-8">注意：推送只发事件提醒，需要电脑开着并在开机状态；本地服务不对外网开放，密钥只存在你本机的 json 里。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>用手机直接打开这个网站</h2></div>
+    <div class="card">
+      <p>电脑和手机连同一个 WiFi，然后：</p>
+      <ol class="small" style="padding-left:18px">
+        <li>关掉原来的服务窗口，双击 <span class="mono">启动网站_手机可访问.bat</span></li>
+        <li>命令行会打印「手机访问：http://192.168.x.x:8787/」</li>
+        <li>手机浏览器输入这个地址即可（可直接「添加到主屏幕」当 App 用）</li>
+      </ol>
+      <p class="hint mt-8">这个模式会把网站暴露到局域网（仅同一 WiFi 内可访问），用完记得关窗口。上传/打开文件夹功能在手机上不可用（浏览器限制）。</p>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/config.js"></script>
+<script src="data/events.js"></script>
+<script src="data/updates.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page-timeline.js"></script>
+</body>
+</html>

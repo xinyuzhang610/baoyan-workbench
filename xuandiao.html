@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>湖南选调 · 保研工作台</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="保研工作台">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>湖南定向选调：先看资格，再选学校</h1>
+    <p>选调生只看两件事：<b>学校在不在名单里</b>、<b>你的专业在不在岗位专业要求里</b>。这两年政策变化很大，下面全部按官方公告原文整理，附件也都下载到了本机。</p>
+    <div class="hero-meta" id="heroMeta"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>专业匹配器</h2><span class="sub">查你的专业属于哪个大类、能报哪些岗位（数据源自《湖南省2027年选调生选拔专业指导目录》与 A/B/常规岗位计划表）</span></div>
+    <div class="card">
+      <div class="filters" style="margin-bottom:12px">
+        <input type="search" id="majorInput" list="majorList" placeholder="输入专业名称，如：教育技术学 / 计算机科学与技术 / 软件工程" style="flex:1 1 320px">
+        <datalist id="majorList"></datalist>
+        <select id="typeSel"><option value="">研究生/本科都查</option><option value="研究生">只看研究生专业</option><option value="本科">只看本科专业</option></select>
+        <button class="btn btn-primary btn-sm" id="btnMatch">查匹配</button>
+      </div>
+      <div id="matchOut"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>高校范围</h2>
+      <span class="sub">A 类 45 所（硕士起 · 省直 100 人）｜B 类 147 所（本科起 · 市州直 300 人）</span>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>A 类 · 45 所 <span class="badge badge-a">硕士及以上</span></h3>
+        <p class="hint">2026 与 2027 名单完全一致。全日制硕士研究生及以上可报，省直单位。</p>
+        <div id="listA45" class="mt-16"></div>
+      </div>
+      <div class="card">
+        <h3>B 类 · 147 所 <span class="badge badge-b">本科及以上</span></h3>
+        <p class="hint">2027 年新增，全部「双一流」建设高校（含 211 与部分非 211），市州直单位。</p>
+        <div id="listB147" class="mt-16 scroll-y"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>资格条件自查</h2>
+      <span class="sub">这些是硬门槛，缺一项就报不了</span>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>2027 年定向选调</h3>
+        <ul class="checklist" id="condList"></ul>
+      </div>
+      <div class="card">
+        <h3>两年政策对比</h3>
+        <div class="table-wrap" style="border:none"><table id="compareTable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>岗位计划表</h2>
+      <span class="sub">按专业要求筛，看看哪些岗位对你开放</span>
+      <span class="more small muted" id="postCount"></span>
+    </div>
+    <div class="filters">
+      <select id="postKind"><option value="A">A 类（省直 · 45 校）</option><option value="B">B 类（市州直 · 147 校）</option><option value="常规">常规选调</option></select>
+      <input type="search" id="postQ" placeholder="按岗位名/专业要求筛选，如：计算机、教育学类、不限">
+      <select id="postMajorPreset">
+        <option value="">快捷：全部专业要求</option>
+        <option value="电子信息和计算机类">计算机类</option>
+        <option value="教育学类">教育学类</option>
+        <option value="不限">不限专业</option>
+        <option value="工学大类">工学大类</option>
+      </select>
+    </div>
+    <div class="table-wrap"><table id="postTable"></table></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>官方原文与附件</h2><span class="sub">附件已下载到本机 数据\选调生\ 目录</span></div>
+    <div class="grid grid-2" id="attGrid"></div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/config.js"></script>
+<script src="data/stages.js"></script>
+<script src="data/xuandiao.js"></script>
+<script src="data/schools.js"></script>
+<script src="data/school-links.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page-xuandiao.js"></script>
+</body>
+</html>

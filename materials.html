@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>材料清单 · 保研工作台</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="保研工作台">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <div class="section-head" style="margin-top:0">
+    <h2>材料清单</h2>
+    <span class="sub">通用清单，逐项打勾；各校差异在「院校库 → 学校详情」里单独记录</span>
+    <span class="more small muted" id="total"></span>
+  </div>
+
+  <div class="notice blue">
+    <b>复用原则：</b>成绩单、排名证明、六级、获奖、科研、身份证/学生证、证件照——一份材料多处用。
+    先按「通用材料储备」备齐，后面每投一个学校只是重新填表、改个人陈述。
+  </div>
+
+  <div class="grid grid-2" id="stageGrid"></div>
+
+  <section class="section">
+    <div class="section-head"><h2>易漏项提醒</h2><span class="sub">每年都有人栽在这些地方</span></div>
+    <div class="grid grid-3">
+      <div class="card"><h3>盖章类</h3><p>成绩单要<b>教务处公章</b>、思政审查表要<b>学工部门公章</b>、选调报名推荐表要<b>学院党组织+学校就业部门</b>双章。放假前就把章盖好。</p></div>
+      <div class="card"><h3>时效类</h3><p>学信网学籍验证报告有有效期；六级成绩单原件只有一张；身份证有效期。</p></div>
+      <div class="card"><h3>格式类</h3><p>选调报名图片每条不超过 2M 且要 JPG；多数夏令营要求 PDF 合并、单文件不超过 10—20M。</p></div>
+      <div class="card"><h3>推荐信</h3><p>老师模板不同、需要手写签名，至少提前两周联系；确认是否要副教授以上。</p></div>
+      <div class="card"><h3>专业名一致性</h3><p>选调认「毕业证专业名」与专业目录是否一致。教育技术学对应「教育技术学」，别写成「现代教育技术」。</p></div>
+      <div class="card"><h3>本校推免资格</h3><p>没有本校推免名额，前面所有准备都白费。先确认自己在推免名单里。</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/config.js"></script>
+<script src="data/stages.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page-materials.js"></script>
+</body>
+</html>

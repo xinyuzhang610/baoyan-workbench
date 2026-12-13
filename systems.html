@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统入口 · 保研工作台</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="保研工作台">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <div class="section-head" style="margin-top:0">
+    <h2>系统入口</h2>
+    <span class="sub">国家系统 → 本校系统 → 各校报名系统，按流程排好了</span>
+  </div>
+
+  <div class="notice red">
+    <b>唯一官方录取渠道：</b>教育部「推免服务系统」。任何学校的口头承诺、预录取、优秀营员，最终都要在这个系统里走完<b>填报志愿 → 接受复试通知 → 接受待录取通知</b>才算数。
+  </div>
+
+  <div id="sysGroups"></div>
+
+  <section class="section">
+    <div class="section-head"><h2>各校研究生招生入口</h2><span class="sub">表格来自逐站核实（2026-11-03），未确认的已标注</span></div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="搜索学校">
+      <label class="chk"><input type="checkbox" id="onlyA" checked> 只看 A 类 45 所</label>
+      <span class="right small muted" id="count"></span>
+    </div>
+    <div class="table-wrap"><table id="tbl"></table></div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/config.js"></script>
+<script src="data/schools.js"></script>
+<script src="data/school-links.js"></script>
+<script src="data/link-status.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page-systems.js"></script>
+</body>
+</html>
