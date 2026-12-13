@@ -1,7 +1,8 @@
 name: daily-update
 on:
   schedule:
-    - cron: '0 1 * * *'      # 每天 UTC 01:00 = 北京时间 09:00
+    - cron: '30 0 * * *'      # 北京时间 08:30
+    - cron: '30 12 * * *'     # 北京时间 20:30
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -13,16 +14,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: 检查各校通知更新
+      - name: 抓取各校通知更新
         run: python 工具/check_updates.py || true
-      - name: 提交数据（Pages 会自动重新发布）
+      - name: 提交（数据变化 + 每日心跳，保持每日推送）
         run: |
-          git config user.name "baoyan-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add data/ || true
-          if ! git diff --cached --quiet; then
-            git commit -m "data: 每日更新 $(date +%F)"
-            git push
+          git config user.name "xinyuzhang610"
+          git config user.email "xinyuzhang610@users.noreply.github.com"
+          printf '{\n  "last": "%s",\n  "note": "daily heartbeat"\n}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/heartbeat.json
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no change"
           else
-            echo "今天没有变化"
+            git commit -m "chore: 每日更新 $(date -u +%F)"
+            git push
           fi
