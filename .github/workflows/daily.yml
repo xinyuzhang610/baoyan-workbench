@@ -16,6 +16,17 @@ jobs:
           python-version: '3.11'
       - name: 抓取各校通知更新
         run: python 工具/check_updates.py || true
+      - name: 发布暂存内容（复赛等，按日期解锁）
+        run: |
+          TODAY=$(date -u +%F)
+          if [ -d "_staging/复赛" ] && [ "$TODAY" \> "2026-12-13" ]; then
+            mkdir -p "数模比赛/2026-MathorCup"
+            mv "_staging/复赛" "数模比赛/2026-MathorCup/复赛"
+            rmdir "_staging" 2>/dev/null || true
+            echo "已把暂存的复赛内容发布到正式目录"
+          else
+            echo "暂存内容尚未解锁（今天 $TODAY）"
+          fi
       - name: 提交（数据变化 + 每日心跳，保持每日推送）
         run: |
           git config user.name "xinyuzhang610"
