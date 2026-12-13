@@ -1,0 +1,21 @@
+{
+  "name": "保研工作台",
+  "short_name": "保研工作台",
+  "description": "推免通知、院校材料、湖南选调一体的个人工作台",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f8",
+  "theme_color": "#2f6f8f",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "时间线与提醒", "url": "./timeline.html" },
+    { "name": "材料准备", "url": "./materials.html" },
+    { "name": "院系通知", "url": "./camps.html" }
+  ]
+}
