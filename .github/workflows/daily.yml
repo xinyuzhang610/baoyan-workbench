@@ -26,5 +26,12 @@ jobs:
             echo "no change"
           else
             git commit -m "chore: 每日更新 $(date -u +%F)"
-            git push
+            git pull --rebase --autostash origin main || true
+            for i in 1 2 3; do
+              if git push; then exit 0; fi
+              echo "push rejected, retry $i"
+              sleep 5
+              git pull --rebase --autostash origin main || true
+            done
+            exit 1
           fi
