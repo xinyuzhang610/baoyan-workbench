@@ -10,6 +10,8 @@ window.RESOURCES = {
       items: [
         { name: '学习笔记 · 手写风项目复盘', url: 'https://xinyuzhang610.github.io/learning-notes/', stars: null,
           desc: '从每个项目里「学到了什么 / 踩了什么坑 / 下一步」——手写风笔记（仓库 learning-notes）' },
+        { name: 'CSP 认证备考', url: 'https://xinyuzhang610.github.io/csp-prep/', stars: null,
+          desc: 'CCF CSP 认证：官方赛制、五题策略、知识地图、刷题计划、资料与 4 小时模考计时（仓库 csp-prep）' },
         { name: '数模 MathorCup 2026 · 展示页', url: 'https://xinyuzhang610.github.io/mathorcup-2026/', stars: null,
           desc: '2026 MathorCup 赛道 A 参赛代码与结果展示（仓库 mathorcup-2026）' },
         { name: '保研工作台 · 本站源码', url: 'https://github.com/xinyuzhang610/baoyan-workbench', stars: null,
