@@ -1,11 +1,13 @@
 name: daily-update
 on:
   schedule:
-    - cron: '30 0 * * *'      # 北京时间 08:30
-    - cron: '30 12 * * *'     # 北京时间 20:30
+    - cron: '15 */2 * * *'    # 每 2 小时一次（UTC :15），提高当天至少成功一次的概率
   workflow_dispatch: {}
 permissions:
   contents: write
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -16,22 +18,29 @@ jobs:
           python-version: '3.11'
       - name: 抓取各校通知更新
         run: python 工具/check_updates.py || true
-      - name: 提交（数据变化 + 每日心跳，保持每日推送）
+      - name: 提交（数据变化 + 每日心跳，保证每天至少一次提交）
         run: |
           git config user.name "xinyuzhang610"
           git config user.email "xinyuzhang610@users.noreply.github.com"
-          printf '{\n  "last": "%s",\n  "note": "daily heartbeat"\n}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/heartbeat.json
+          TODAY=$(date -u +%F)
+          if [ ! -f data/heartbeat.json ] || ! grep -q "$TODAY" data/heartbeat.json; then
+            printf '{\n  "last": "%s",\n  "note": "daily heartbeat"\n}\n' "$TODAY" > data/heartbeat.json
+          fi
           git add -A
           if git diff --cached --quiet; then
-            echo "no change"
-          else
-            git commit -m "chore: 每日更新 $(date -u +%F)"
-            git pull --rebase --autostash origin main || true
-            for i in 1 2 3; do
-              if git push; then exit 0; fi
-              echo "push rejected, retry $i"
-              sleep 5
-              git pull --rebase --autostash origin main || true
-            done
-            exit 1
+            echo "今日心跳已提交且数据无变化，跳过"
+            exit 0
           fi
+          git commit -m "chore: 每日更新 $TODAY"
+          git pull --rebase --autostash origin main || true
+          for i in 1 2 3; do
+            if git push; then
+              echo "pushed"
+              exit 0
+            fi
+            echo "push rejected, retry $i"
+            sleep 5
+            git pull --rebase --autostash origin main || true
+          done
+          echo "push failed after retries" >&2
+          exit 1

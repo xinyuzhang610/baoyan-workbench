@@ -13,6 +13,7 @@
     { href: 'timeline.html', text: '时间线与提醒' },
     { href: 'systems.html', text: '系统入口' },
     { href: 'downloads.html', text: '官方文件' },
+    { href: 'resources.html', text: '推荐资源' },
   ];
 
   function renderNav() {

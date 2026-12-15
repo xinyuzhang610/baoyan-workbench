@@ -2,16 +2,16 @@
 const VERSION = 'baoyan-v1';
 const SHELL = [
   './index.html', './schools.html', './school.html', './zhuanye.html', './camps.html',
-  './xuandiao.html', './materials.html', './timeline.html', './systems.html', './downloads.html',
+  './xuandiao.html', './materials.html', './timeline.html', './systems.html', './downloads.html', './resources.html',
   './assets/style.css', './assets/app.js', './assets/page-home.js', './assets/page-schools.js',
   './assets/page-school.js', './assets/page-zhuanye.js', './assets/page-camps.js',
   './assets/page-xuandiao.js', './assets/page-materials.js', './assets/page-timeline.js',
-  './assets/page-systems.js', './assets/page-downloads.js',
+  './assets/page-systems.js', './assets/page-downloads.js', './assets/page-resources.js',
   './data/config.js', './data/schools.js', './data/school-links.js', './data/school-docs.js',
   './data/department-notices.js', './data/department-camps.js', './data/school-materials.js',
   './data/school-requirements.js', './data/materials-spec.js', './data/local-files.js',
   './data/link-status.js', './data/downloads.js', './data/edutech.js', './data/stages.js',
-  './data/events.js', './data/updates.js', './data/template-status.js',
+  './data/events.js', './data/updates.js', './data/template-status.js', './data/resources.js', './data/interview-prep.js',
   './data/xuandiao.js', './manifest.json',
 ];
 
