@@ -4,6 +4,19 @@ window.RESOURCES = {
   updated: '2026-12-15',
   groups: [
     {
+      id: 'mine',
+      name: '我做的项目',
+      desc: '自己的几个项目互相串一下：学习笔记 → 数模展示页 → 本站源码。',
+      items: [
+        { name: '学习笔记 · 手写风项目复盘', url: 'https://xinyuzhang610.github.io/learning-notes/', stars: null,
+          desc: '从每个项目里「学到了什么 / 踩了什么坑 / 下一步」——手写风笔记（仓库 learning-notes）' },
+        { name: '数模 MathorCup 2026 · 展示页', url: 'https://xinyuzhang610.github.io/mathorcup-2026/', stars: null,
+          desc: '2026 MathorCup 赛道 A 参赛代码与结果展示（仓库 mathorcup-2026）' },
+        { name: '保研工作台 · 本站源码', url: 'https://github.com/xinyuzhang610/baoyan-workbench', stars: null,
+          desc: '本站公开脱敏版：数据 + 页面 + 每日自动更新' },
+      ],
+    },
+    {
       id: 'baoyan',
       name: '保研文书与信息',
       desc: '简历、文书模板与信息渠道——保研材料的第一手参考。',
