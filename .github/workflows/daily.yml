@@ -1,7 +1,7 @@
 name: daily-update
 on:
   schedule:
-    - cron: '15 */2 * * *'    # 每 2 小时一次（UTC :15），提高当天至少成功一次的概率
+    - cron: '15 */3 * * *'    # 每 3 小时一次（UTC :15）：8 次/天足够，省 Actions 与抓取资源
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -16,8 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: 抓取各校通知更新
-        run: python 工具/check_updates.py || true
+      - name: 抓取各校通知更新（仅 UTC 00/12 点跑，其余只心跳）
+        run: |
+          H=$(date -u +%H)
+          if [ "$H" = "00" ] || [ "$H" = "12" ]; then
+            python 工具/check_updates.py || true
+          else
+            echo "非抓取时段（UTC $H），跳过扫描"
+          fi
       - name: 提交（数据变化 + 每日心跳，保证每天至少一次提交）
         run: |
           git config user.name "xinyuzhang610"

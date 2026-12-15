@@ -35,6 +35,7 @@ MENU = '''
  10. 手机也能访问（局域网模式，可选）
  11. 生成 GitHub 发布包
  12. 手机上像 App 一样用（生成公网网址）
+ 13. 每日维护（清理垃圾 + 刷新产出 + 状态）
   0. 退出
 ================================================
 '''
@@ -91,6 +92,8 @@ def main():
             run_py(os.path.join('工具', 'build_public.py'))
         elif choice == '12':
             run_py(os.path.join('工具', 'tunnel.py'))
+        elif choice == '13':
+            run_py(os.path.join('工具', 'daily_maintenance.py'))
         else:
             print('请输入 0-11 的数字')
             continue

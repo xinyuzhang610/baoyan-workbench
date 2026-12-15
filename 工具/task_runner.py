@@ -41,6 +41,7 @@ def main():
     log('=== 定时任务开始 ===')
     rc1 = run(os.path.join('工具', 'check_updates.py'))
     rc2 = run(os.path.join('工具', 'remind_push.py'))
+    run(os.path.join('工具', 'daily_maintenance.py'))
     log('=== 结束（更新 %s / 推送 %s）===' % (rc1, rc2))
 
 
