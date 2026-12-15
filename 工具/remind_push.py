@@ -117,6 +117,32 @@ def save_pushed(items, pushed, state):
         print('（提示：推送状态未能保存，明天可能重复推送同一批通知：%s）' % str(e)[:60])
 
 
+
+PRIVATE = os.path.join(HERE, 'private_reminders.json')
+
+
+def load_private():
+    try:
+        return json.load(open(PRIVATE, encoding='utf-8'))
+    except Exception:
+        return []
+
+
+def build_private(days):
+    from datetime import datetime, timedelta
+    today = datetime.now().date()
+    horizon = today + timedelta(days=days)
+    hits = []
+    for r in load_private():
+        try:
+            d = datetime.strptime(r['date'], '%Y-%m-%d').date()
+        except Exception:
+            continue
+        if today <= d <= horizon:
+            hits.append('· %s（%d 天后）%s\n  %s\n  %s' % (r['date'], (d - today).days, r['title'], r.get('note',''), r.get('link','')))
+    return hits
+
+
 def build_text(days):
     today = datetime.now().date()
     horizon = today + timedelta(days=days)
@@ -180,6 +206,9 @@ def main():
     with open(CONF, encoding='utf-8-sig') as f:
         conf = json.load(f)
     days = int(conf.get('days_ahead') or 3)
+    for i, a in enumerate(sys.argv):
+        if a == '--days' and i + 1 < len(sys.argv):
+            days = int(sys.argv[i + 1])
     if '--test' in sys.argv:
         title = '保研工作台 · 推送测试'
         body = ('如果你收到这条消息，说明微信推送已经配好了。\n'
@@ -189,6 +218,10 @@ def main():
         print('测试推送已发送，响应：', resp)
         return
     title, body = build_text(days)
+    priv = build_private(days)
+    if priv:
+        body = (body + '\n\n【北师大 · 私密提醒】\n' + '\n'.join(priv)) if body else ('【北师大 · 私密提醒】\n' + '\n'.join(priv))
+        title = title or '保研：北师大提醒'
     notices, pushed, state = pick_new_notices()
     if notices:
         lines = []
@@ -200,6 +233,9 @@ def main():
         print('未来 %d 天没有事件，也没有新通知，不推送。' % days)
         return
     print('准备推送：\n' + title + '\n' + body)
+    if '--dry-run' in sys.argv:
+        print('（--dry-run：未发送）')
+        return
     try:
         resp = send(conf, title, body)
         save_pushed(notices, pushed, state)
