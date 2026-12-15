@@ -1,18 +1,9 @@
 // 更新检查结果（check_updates.py 生成）
 window.UPDATES = {
- "checkedAt": "2026-12-08 11:13",
- "scanned": 31,
- "newCount": 21,
+ "checkedAt": "2026-12-15 09:30",
+ "scanned": 29,
+ "newCount": 18,
  "newItems": [
-  {
-   "school": "华东师范大学",
-   "title": "教育学部2027年接收优秀应届本科毕业生免试攻读研究生 （含本科直博）预报名的通知",
-   "url": "http://www.deit.ecnu.edu.cn/c4/3a/c26199a771130/page.htm",
-   "year": 2027,
-   "stage": "预报名",
-   "foundFrom": "学院·教育信息技术学系",
-   "published": ""
-  },
   {
    "school": "北京大学",
    "title": "北京大学人民医院关于举办“2026年全国优秀大学生夏令营”的通知 2026-06-16",
@@ -173,24 +164,6 @@ window.UPDATES = {
    "year": 0,
    "stage": "夏令营",
    "foundFrom": "学院·研究生院（全校夏令营总表）",
-   "published": ""
-  },
-  {
-   "school": "华东师范大学",
-   "title": "华东师范大学教育学部组织第二次推免复试的通知",
-   "url": "https://ed.ecnu.edu.cn/f6/18/c45914a718360/page.htm",
-   "year": 0,
-   "stage": "复试",
-   "foundFrom": "学院·教育信息技术学系",
-   "published": ""
-  },
-  {
-   "school": "华东师范大学",
-   "title": "华东师范大学教育学部教育信息技术学系组织第二次推免复试的通知",
-   "url": "http://www.deit.ecnu.edu.cn/9c/51/c26199a629841/page.htm",
-   "year": 0,
-   "stage": "复试",
-   "foundFrom": "学院·教育信息技术学系",
    "published": ""
   }
  ]
